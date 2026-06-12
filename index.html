@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жылыой ауданы Жастар ресурстық орталығы</title>
+    <style>
+        /* Базовые настройки и обнуление стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --sky-blue: #3a9ad9;
+            --sky-light: #e6f4fc;
+            --sun-yellow: #fbad18;
+            --sun-hover: #e09607;
+            --dark-blue: #1e3d59;
+            --text-dark: #2c3e50;
+            --text-muted: #627586;
+            --bg-light: #f8fbfd;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(58, 154, 217, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--sun-yellow);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* 1. Главный экран (Hero Section) */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 120px 20px 80px;
+            /* Установка вашей фотографии на задний фон с затемняющим оверлеем для читаемости текста */
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                        url('https://atyrau-heritage.kz/images/news/03.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        /* Заглушка-контейнер для визуализации исторического пейзажа Жылыой */
+        .hero-landscape-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.15' d='M0,224L60,202.7C120,181,240,139,360,138.7C480,139,600,181,720,186.7C840,192,960,160,1080,138.7C1200,117,1320,107,1380,101.3L1440,96L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3Cpath%3E%3C/svg%3E") bottom center/cover no-repeat;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-volunteer {
+            background-color: var(--sun-yellow);
+            color: var(--dark-blue);
+            padding: 16px 40px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(251, 173, 24, 0.4);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-volunteer:hover {
+            background-color: var(--white);
+            color: var(--sky-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Логотип под главным экраном */
+        .logo-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            border-bottom: 4px solid var(--sky-blue);
+        }
+
+        .logo-mock {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--sky-blue), var(--sun-yellow));
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo-text {
+            text-align: left;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            color: var(--dark-blue);
+            font-size: 1.1rem;
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            color: var(--sky-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 2. Блок "Миссия" (Біздің миссиямыз) */
+        .mission {
+            background-color: var(--white);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .mission-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(58, 154, 217, 0.1);
+            transition: var(--transition);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--sky-blue);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .mission-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: var(--sky-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--sky-blue);
+            transition: var(--transition);
+        }
+
+        .mission-card:hover .mission-icon-wrapper {
+            background: var(--sun-yellow);
+            color: var(--dark-blue);
+        }
+
+        .mission-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .mission-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 3. Блок "Направления" (6 красивых карточек-Grid) */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .direction-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .direction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--sun-yellow));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .direction-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(58, 154, 217, 0.15);
+        }
+
+        .direction-card:hover::before {
+            opacity: 1;
+        }
+
+        .direction-image-placeholder {
+            height: 180px;
+            background: linear-gradient(135deg, var(--sky-light) 0%, #d2e9f9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sky-blue);
+            position: relative;
+        }
+
+        .direction-card:nth-child(even) .direction-image-placeholder {
+            background: linear-gradient(135deg, #fff3db 0%, #ffe6b3 100%);
+            color: var(--sun-yellow);
+        }
+
+        .direction-image-placeholder svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .direction-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .direction-content h3 {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .direction-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .direction-link {
+            font-weight: 600;
+            color: var(--sky-blue);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .direction-card:hover .direction-link {
+            color: var(--sun-yellow);
+        }
+
+        /* 4. Блок "Анонсы" (4 заглушки) */
+        .announcements {
+            background-color: var(--white);
+        }
+
+        .announcements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .announcement-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 5px solid var(--sky-blue);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .announcement-card:nth-child(even) {
+            border-left-color: var(--sun-yellow);
+        }
+
+        .announcement-card:hover {
+            transform: translateX(5px);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .announcement-badge {
+            display: inline-block;
+            background: var(--sky-light);
+            color: var(--sky-blue);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .announcement-card:nth-child(even) .announcement-badge {
+            background: #fff3db;
+            color: var(--sun-yellow);
+        }
+
+        .announcement-card h3 {
+            font-size: 1.2rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .announcement-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 12px;
+        }
+
+        .announcement-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 5. Подвал сайта (Footer) и Контакты */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--white), var(--sun-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-info p {
+            color: #a3b8cc;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-contacts h3, .footer-social h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-contacts h3::after, .footer-social h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--sun-yellow);
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #cbdbe6;
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--sun-yellow);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+            transition: var(--transition);
+            margin-top: 5px;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220, 39, 67, 0.5);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+            color: #8fa0b0;
+        }
+
+        /* Адаптивность (Media Queries) */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .btn-volunteer {
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+            .logo-container {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .logo-title {
+                font-size: 0.95rem;
+            }
+            .directions-grid, .announcements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-badge">Жылыой өңірінің тарихи мекені</div>
+        <div class="container">
+            <h1>Болашаққа жол — жастардың қолында!</h1>
+            <p>Жылыой ауданы Жастар ресурстық орталығымен бірге жаңа мүмкіндіктерді аш, өз әлеуетіңді дамыт және аудан дамуына үлес қос!</p>
+            <button class="btn-volunteer" onclick="alert('Еріктілер қатарына қосылу үшін өтініміңіз қабылданды! Жақын арада сізбен байланысамыз.')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                Ерікті болу
+            </button>
+        </div>
+        <div class="hero-landscape-bg"></div>
+    </header>
+
+    <div class="logo-container">
+        <div class="logo-mock">
+            <div class="logo-icon">Ж</div>
+            <div class="logo-text">
+                <div class="logo-title">Жастар ресурстық орталығы</div>
+                <div class="logo-sub">Жылыой ауданы бойынша</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="mission">
+        <div class="container">
+            <h2 class="section-title">Біздің миссиямыз</h2>
+            <p class="section-subtitle">Жастардың бастамаларын қолдау, олардың шығармашылық, зияткерлік және әлеуметтік әлеуетін арттыру үшін қолайлы орта қалыптастыру.</p>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Юридикалық көмек</h3>
+                    <p>Жастарға құқықтық кеңестер беру, олардың заңды құқықтары мен мүдделерін қорғауға жәрдемдесу.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M12 7v5l3 3"></path></svg>
+                    </div>
+                    <h3>Психологиялық қолдау</h3>
+                    <p>Қиын өмірлік жағдайдағы жастарға кәсіби психологиялық кеңес беріп, мотивациялық көмек көрсету.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    </div>
+                    <h3>Жұмысқа орналасу</h3>
+                    <p>Бос жұмыс орындары жәрмеңкесін ұйымдастыру, жастардың жұмыс табуына және тәжірибе жинауына көмектесу.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <h3>Гранттар мен жобалар</h3>
+                    <p>Жас кәсіпкерлер мен стартаптарға арналған мемлекеттік және жеке гранттар туралы ақпараттандыру және сүйемелдеу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="directions">
+        <div class="container">
+            <h2 class="section-title">Негізгі бағыттар мен мүмкіндіктер</h2>
+            <p class="section-subtitle">Бізбен бірге уақытыңды тиімді өткізіп, жаңа дағдыларды меңгеріп, мақсаттарыңа қол жеткіз!</p>
+            
+            <div class="directions-grid">
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Еріктілік (Волонтерство)</h3>
+                        <p>Қоғамдық пайдалы іс-шараларға қатысып, белсенді еріктілер тобының мүшесі атан. Тәжірибе жинап, жаңа достар тап.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Концерттер мен мәдениет</h3>
+                        <p>Шығармашыл жастардың өнерін шыңдауға арналған музыкалық кештер, фестивальдер мен фестивальдік жобалар.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Дебаттар мен пікірсайыс</h3>
+                        <p>Сын тұрғысынан ойлау, өз ойыңды еркін жеткізу және шешендік өнерді дамытуға арналған дебат клубтары.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Әлеуметтік жобалар</h3>
+                        <p>Аудан деңгейіндегі өзекті мәселелерді шешуге бағытталған жастардың инновациялық идеялары мен жобаларын іске асыру.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Жасах кәсіпкерлерге гранттар</h3>
+                        <p>Бизнес бастауға арналған мемлекеттік қолдау бағдарламалары, конкурстар мен тегін оқыту курстарының мүмкіндіктері.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="direction-card">
+                    <div class="direction-image-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path><path d="M12 2a5 5 0 0 0-5 5v3c0 2.21 1.79 4 4 4h2a4 4 0 0 0 4-4V7a5 5 0 0 0-5-5z"></path></svg>
+                    </div>
+                    <div class="direction-content">
+                        <h3>Спорттық жарыстар</h3>
+                        <p>Салауатты өмір салтын насихаттауға бағытталған аудандық турнирлер, марафондар мен спорттық ойындар.</p>
+                        <a href="#" class="direction-link">Толығырақ білу &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="announcements">
+        <div class="container">
+            <h2 class="section-title">Таяуда өтетін шаралар</h2>
+            <p class="section-subtitle">Маңызды оқиғаларды жіберіп алма! Өзіңе қызықты шараны таңдап, қатысуға асық.</p>
+            
+            <div class="announcements-grid">
+                <div class="announcement-card">
+                    <span class="announcement-badge">Форум</span>
+                    <h3>Zhylyoi Youth Forum 2026</h3>
+                    <div class="announcement-meta">
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>15 Қазан, 2026 жыл</span>
+                        </div>
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Мәдениет үйі, Құлсары қ.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <span class="announcement-badge">Акция</span>
+                    <h3>«Таза Жылыой» экологиялық марафоны</h3>
+                    <div class="announcement-meta">
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>22 Қазан, 2026 жыл</span>
+                        </div>
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Орталық саябақ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <span class="announcement-badge">Коворкинг</span>
+                    <h3>Жас стартаптардың Meetup кездесуі</h3>
+                    <div class="announcement-meta">
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>05 Қараша, 2026 жыл</span>
+                        </div>
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Жастар орталығы, 2 қабат</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <span class="announcement-badge">Байқау</span>
+                    <h3>«Жыл үздігі — 2026» жастар сыйлығы</h3>
+                    <div class="announcement-meta">
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>12 Желтоқсан, 2026 жыл</span>
+                        </div>
+                        <div class="announcement-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Салтанат сарайы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h2>Жылыой Жастары</h2>
+                    <p>Біз жастардың жарқын болашағы мен жан-жақты дамуы үшін қызмет етеміз. Егер сұрақтарыңыз немесе ұсыныстарыңыз болса, бізге хабарласыңыз.</p>
+                </div>
+                
+                <div class="footer-contacts" id="contacts">
+                    <h3>Байланыс мәліметтері</h3>
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span><strong>Мекен-жай:</strong> Қазақстан Республикасы, Атырау облысы, Жылыой ауданы, Құлсары қаласы, Махамбет даңғылы, 25 ғимарат</span>
+                        </li>
+                        <li class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span><strong>Электронды пошта:</strong> zhylyoi_jastar@mail.ru</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h3>Әлеуметтік желілер</h3>
+                    <a href="https://www.instagram.com/zhylyoi_jastary/" target="_blank" class="instagram-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        Instagram парақшамыз
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Жылыой ауданы Жастар ресурстық орталығы. Барлық құқықтар қорғалған.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
